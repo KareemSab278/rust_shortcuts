@@ -107,6 +107,9 @@ Add:
     <key>CFBundlePackageType</key>
     <string>APPL</string>
 
+    <key>LSUIElement</key>
+    <true/>
+
     <key>CFBundleVersion</key>
     <string>1.0.0</string>
 
