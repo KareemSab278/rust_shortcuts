@@ -761,6 +761,8 @@ If this happens:
 
 `KeepAlive` means `launchd` will try to restart RustShortcuts if it exits.
 
+If `launchctl print` shows `state = spawn scheduled`, `job state = spawn failed`, or `last exit code = 78: EX_CONFIG`, check the `program`, `stdout path`, `stderr path`, and `HOME` values. They must use your actual home directory; launchd does not replace a literal `YOUR_USERNAME` placeholder.
+
 Therefore, it is possible to see:
 
 ```text
