@@ -6,8 +6,8 @@
 use crate::k_list;
 use rdev::{Event, EventType, Key, listen};
 use serde::Deserialize;
-use std::sync::{Arc, Mutex};
 use std::process::Command;
+use std::sync::{Arc, Mutex};
 
 const FILE: &str = "shortcuts.json";
 
@@ -16,7 +16,6 @@ pub struct ShortcutStruct {
     pub shortcut: Vec<String>,
     pub program: String,
 }
-
 
 pub fn key_listener() {
     let shortcuts_path = std::env::home_dir().unwrap().join(FILE);
@@ -36,7 +35,6 @@ pub fn key_listener() {
         eprintln!("Keyboard listener error: {:?}", error);
     }
 }
-
 
 fn callback(event: Event, shortcuts: &[ShortcutStruct], pressed_keys: &Arc<Mutex<Vec<Key>>>) {
     match event.event_type {
@@ -69,7 +67,6 @@ fn callback(event: Event, shortcuts: &[ShortcutStruct], pressed_keys: &Arc<Mutex
         _ => {}
     }
 }
-
 
 fn shortcut_matches(keys: &[Key], shortcut: &[String]) -> bool {
     shortcut
@@ -121,5 +118,4 @@ pub fn initialize() {
     if !shortcuts_path.exists() {
         std::fs::write(&shortcuts_path, "[]\n").expect("Failed to create shortcuts file");
     }
-    key_listener();
 }
